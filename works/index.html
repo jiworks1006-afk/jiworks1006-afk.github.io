@@ -5,31 +5,38 @@
 <meta name="color-scheme" content="dark light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>蒼色工房（Aoiro Studio）の作品</title>
-<meta name="description" content="蒼色工房（Aoiro Studio）が出しているスマホの野球ゲームの一覧です。">
-<meta property="og:title" content="蒼色工房（Aoiro Studio）の作品">
-<meta property="og:description" content="ネット裏の手帳・ぼくの野球クロニクル">
+<meta name="description" content="野球とともに生きる人の何年、何十年を追いかけるスマホゲームを、ひとりで作っています。公開中の 2 作品は、どちらも無料です。">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://jiworks1006-afk.github.io/works/">
+<meta property="og:title" content="蒼色工房（Aoiro Studio）の作品">
+<meta property="og:description" content="ぼくの野球クロニクル・ネット裏の手帳（公開中・無料）、ジェネレーション・ベースボール（近日公開）">
+<meta property="og:image" content="https://jiworks1006-afk.github.io/works/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@jun_baseballdev">
 <style>
   :root {
     --bg: #ffffff; --card: #ffffff; --line: #eff3f4; --text: #0f1419; --sub: #536471;
-    --blue: #1d9bf0; --blue-hover: #1a8cd8; --chip: #f7f9f9; --btn2-text: #0f1419;
-    --banner: linear-gradient(135deg, #8ecdf7 0%, #1d9bf0 100%);
+    --blue: #1d9bf0; --blue-hover: #1a8cd8; --blue-text: #0a6cb8; --chip: #f7f9f9; --chip-line: #cfd9de;
+    --btn2-text: #0f1419; --banner: linear-gradient(135deg, #8ecdf7 0%, #1d9bf0 100%);
   }
-  @media (prefers-color-scheme: dark) { :root {
-    --bg: #000000; --card: #16181c; --line: #2f3336; --text: #e7e9ea; --sub: #71767b;
-    --blue: #1d9bf0; --blue-hover: #1a8cd8; --chip: #1d1f23; --btn2-text: #e7e9ea;
-    --banner: linear-gradient(135deg, #0b3a5c 0%, #1d9bf0 100%);
-  } }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000; --card: #16181c; --line: #2f3336; --text: #e7e9ea; --sub: #8b98a5;
+      --blue: #1d9bf0; --blue-hover: #1a8cd8; --blue-text: #1d9bf0; --chip: #1d1f23; --chip-line: #3e4549;
+      --btn2-text: #e7e9ea; --banner: linear-gradient(135deg, #0b3a5c 0%, #1d9bf0 100%);
+    }
+  }
   [data-theme="dark"] {
-    --bg: #000000; --card: #16181c; --line: #2f3336; --text: #e7e9ea; --sub: #71767b;
-    --blue: #1d9bf0; --blue-hover: #1a8cd8; --chip: #1d1f23; --btn2-text: #e7e9ea;
-    --banner: linear-gradient(135deg, #0b3a5c 0%, #1d9bf0 100%);
+    --bg: #000000; --card: #16181c; --line: #2f3336; --text: #e7e9ea; --sub: #8b98a5;
+    --blue: #1d9bf0; --blue-hover: #1a8cd8; --blue-text: #1d9bf0; --chip: #1d1f23; --chip-line: #3e4549;
+    --btn2-text: #e7e9ea; --banner: linear-gradient(135deg, #0b3a5c 0%, #1d9bf0 100%);
   }
   [data-theme="light"] {
     --bg: #ffffff; --card: #ffffff; --line: #eff3f4; --text: #0f1419; --sub: #536471;
-    --blue: #1d9bf0; --blue-hover: #1a8cd8; --chip: #f7f9f9; --btn2-text: #0f1419;
-    --banner: linear-gradient(135deg, #8ecdf7 0%, #1d9bf0 100%);
+    --blue: #1d9bf0; --blue-hover: #1a8cd8; --blue-text: #0a6cb8; --chip: #f7f9f9; --chip-line: #cfd9de;
+    --btn2-text: #0f1419; --banner: linear-gradient(135deg, #8ecdf7 0%, #1d9bf0 100%);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--text); }
@@ -59,35 +66,54 @@
   .follow:hover { opacity: .85; }
   h1 { font-size: 20px; font-weight: 800; margin: 10px 0 0; line-height: 1.3; }
   .handle { color: var(--sub); margin: 0; }
+  .handle a:hover { text-decoration: underline; }
   .bio { margin: 10px 0 0; }
   .tabs { display: flex; border-bottom: 1px solid var(--line); }
-  .tab { flex: 1; text-align: center; padding: 14px 0 0; font-weight: 700; }
-  .tab span { display: inline-block; padding-bottom: 12px; border-bottom: 4px solid var(--blue); }
-  .card { display: flex; gap: 12px; padding: 16px; border-bottom: 1px solid var(--line); background: var(--card); }
-  .icon { width: 64px; height: 64px; border-radius: 15px; flex: none; border: 1px solid var(--line); }
-  .body { min-width: 0; flex: 1; }
+  .tab { flex: 1; text-align: center; padding: 14px 0 0; font-weight: 700; color: var(--sub); }
+  .tab span { display: inline-block; padding-bottom: 12px; border-bottom: 4px solid transparent; }
+  .tab.on { color: var(--text); }
+  .tab.on span { border-bottom-color: var(--blue); }
+  .tab:hover { background: var(--chip); }
+  .card {
+    display: grid; grid-template-columns: 64px 1fr; column-gap: 12px;
+    padding: 16px; border-bottom: 1px solid var(--line); background: var(--card);
+  }
+  .icon { width: 64px; height: 64px; border-radius: 15px; border: 1px solid var(--line); grid-row: 1 / span 2; }
+  .head { min-width: 0; }
+  .more { grid-column: 2; min-width: 0; }
   .title { font-size: 17px; font-weight: 800; margin: 0; line-height: 1.35; }
+  .subtitle { display: block; font-size: 13px; font-weight: 400; color: var(--sub); margin-top: 2px; }
   .meta { color: var(--sub); font-size: 13px; margin: 2px 0 0; }
-  .new { color: var(--blue); font-weight: 700; }
+  .new { color: var(--blue-text); font-weight: 700; }
   .desc { margin: 6px 0 0; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .chip { font-size: 12px; padding: 2px 10px; border-radius: 9999px; background: var(--chip); border: 1px solid var(--line); color: var(--sub); }
+  .chip { font-size: 12px; padding: 2px 10px; border-radius: 9999px; background: var(--chip); border: 1px solid var(--chip-line); color: var(--sub); }
   .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; min-height: 40px;
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
     padding: 8px 18px; border-radius: 9999px; font-weight: 700; font-size: 14px;
   }
   .btn.primary { background: var(--blue); color: #fff; }
   .btn.primary:hover { background: var(--blue-hover); }
-  .btn.outline { border: 1px solid var(--line); color: var(--btn2-text); background: transparent; }
+  .btn.outline { border: 1px solid var(--chip-line); color: var(--btn2-text); background: transparent; }
   .btn.outline:hover { background: var(--chip); }
-  .soon { color: var(--sub); font-size: 13px; margin: 8px 0 0; }
-  .badge { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 18px; border-radius: 9999px; font-weight: 700; font-size: 14px; border: 1px dashed var(--line); color: var(--sub); }
-  .section { margin: 0; padding: 14px 16px 10px; font-weight: 800; font-size: 17px; border-bottom: 1px solid var(--line); }
+  .note { color: var(--sub); font-size: 13px; margin: 8px 0 0; }
+  .note a { color: var(--blue-text); font-weight: 700; }
+  .note a:hover { text-decoration: underline; }
+  .section { margin: 0; padding: 14px 16px 10px; font-weight: 800; font-size: 17px; border-bottom: 1px solid var(--line); scroll-margin-top: 8px; }
   footer { padding: 20px 16px; color: var(--sub); font-size: 13px; }
-  footer a { color: var(--blue); }
+  footer a { color: var(--blue-text); }
   footer a:hover { text-decoration: underline; }
   footer p { margin: 4px 0; }
+
+  /* 狭いスマホ：一言・札・ボタンをカードの幅いっぱいに */
+  @media (max-width: 480px) {
+    .icon { grid-row: 1; }
+    .head { align-self: center; }
+    .more { grid-column: 1 / -1; }
+    .btns { flex-direction: column; }
+    .btn { width: 100%; min-height: 48px; font-size: 15px; }
+  }
 </style>
 </head>
 <body>
@@ -99,33 +125,40 @@
       <a class="follow" href="https://x.com/jun_baseballdev">X でフォロー</a>
     </div>
     <h1>蒼色工房（Aoiro Studio）</h1>
-    <p class="handle">@jun_baseballdev</p>
-    <p class="bio">個人で野球のスマホゲームを作っています。いま遊べる作品と、もうすぐ出る作品はこちらです。</p>
+    <p class="handle"><a href="https://x.com/jun_baseballdev">@jun_baseballdev</a></p>
+    <p class="bio">野球とともに生きる人の何年、何十年を追いかけるスマホゲームを、ひとりで作っています。公開中の 2 作品は、どちらも無料です。</p>
   </header>
 
-  <nav class="tabs" aria-label="見出し"><div class="tab"><span>作品 3</span></div></nav>
+  <nav class="tabs" aria-label="見出し">
+    <a class="tab on" href="#top"><span>公開中 2</span></a>
+    <a class="tab" href="#soon"><span>近日公開 1</span></a>
+  </nav>
 
-  <main>
+  <main id="top">
     <article class="card">
       <img class="icon" src="img/chronicle.jpg" alt="ぼくの野球クロニクルのアイコン" width="64" height="64">
-      <div class="body">
+      <div class="head">
         <h2 class="title">ぼくの野球クロニクル</h2>
-        <p class="meta"><span class="new">NEW</span> · 2026年12月13日 公開</p>
-        <p class="desc">うまれた日から引退の日まで。ひとりの野球少年の一生を、選択肢で進めていく育成ゲームです。</p>
+        <p class="meta"><span class="new" data-release="2026-12-13">NEW · </span>2026年12月13日 公開</p>
+      </div>
+      <div class="more">
+        <p class="desc">うまれた日から、引退の日まで。0 歳から季節と月を進め、選択を重ねながら、ひとりの野球少年の一生を育てます。</p>
         <div class="chips"><span class="chip">iPhone</span><span class="chip">育成</span><span class="chip">無料</span></div>
         <div class="btns">
           <a class="btn primary" href="https://apps.apple.com/jp/app/id6846438101">App Store で見る</a>
         </div>
-        <p class="soon">Android 版は準備中です。</p>
+        <p class="note">Android 版は準備中です。</p>
       </div>
     </article>
 
     <article class="card">
       <img class="icon" src="img/netura.jpg" alt="ネット裏の手帳のアイコン" width="64" height="64">
-      <div class="body">
-        <h2 class="title">ネット裏の手帳 〜ひとりの野球スカウト、何十年の記録〜</h2>
+      <div class="head">
+        <h2 class="title">ネット裏の手帳<span class="subtitle">〜ひとりの野球スカウト、何十年の記録〜</span></h2>
         <p class="meta">2026年11月 公開</p>
-        <p class="desc">球団のスカウトになって、高校と大学の選手を見て、記録をつけ、球団に推薦する一人用のゲームです。</p>
+      </div>
+      <div class="more">
+        <p class="desc">監督でも GM でもなく、なるのはスカウト。高校と大学の試合で選手を見て手帳に記し、推薦した選手の何十年を追いかけます。</p>
         <div class="chips"><span class="chip">iPhone</span><span class="chip">Android</span><span class="chip">シミュレーション</span><span class="chip">無料</span></div>
         <div class="btns">
           <a class="btn primary" href="https://apps.apple.com/jp/app/id6830040511">App Store で見る</a>
@@ -133,15 +166,18 @@
         </div>
       </div>
     </article>
-    <h2 class="section">近日公開</h2>
+
+    <h2 class="section" id="soon">近日公開</h2>
     <article class="card">
       <img class="icon" src="img/generation.jpg" alt="ジェネレーション・ベースボールのアイコン" width="64" height="64">
-      <div class="body">
+      <div class="head">
         <h3 class="title">ジェネレーション・ベースボール</h3>
         <p class="meta">準備中</p>
-        <p class="desc">祖父・父・孫の三代にわたって、ひとりずつ野球選手を育てる育成ゲームです。先代の記録やノートを受け取りながら、一族の野球人生を積み重ねていきます。</p>
-        <div class="chips"><span class="chip">iPhone</span><span class="chip">Android</span><span class="chip">育成</span></div>
-        <div class="btns"><span class="badge">近日公開</span></div>
+      </div>
+      <div class="more">
+        <p class="desc">祖父、父、孫。三代の野球選手を順に育てる育成ゲーム。先代の記録とノートを受けつぎ、一族の野球人生をつないでいきます。</p>
+        <div class="chips"><span class="chip">iPhone・Android（予定）</span><span class="chip">育成</span></div>
+        <p class="note"><a href="https://x.com/jun_baseballdev">公開したら X でお知らせします →</a></p>
       </div>
     </article>
   </main>
@@ -152,7 +188,12 @@
   </footer>
 </div>
 <script>
-  // 案を写すときだけ ?theme=light で白に切りかえる
+  // 「NEW」は公開日から 30 日で自動で外す
+  document.querySelectorAll('[data-release]').forEach(function (el) {
+    var d = new Date(el.getAttribute('data-release') + 'T00:00:00+09:00');
+    if (Date.now() - d.getTime() > 30 * 24 * 60 * 60 * 1000) el.remove();
+  });
+  // 確かめの写真を撮るときだけ ?theme=light / ?theme=dark で色を固定する
   var t = new URLSearchParams(location.search).get('theme');
   if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
 </script>
